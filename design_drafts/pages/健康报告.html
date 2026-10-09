@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银龄伴侣 - 健康报告</title>
+    <style id="theme-vars">
+/* 银龄伴侣 — 子女端 */
+/* Tone: warm/human — 柔暖关怀, 科技可靠 */
+
+:root {
+  /* — Palette — */
+  --yl-primary: #E8943A;
+  --yl-primary-hover: #D5832F;
+  --yl-primary-light: #FFF3E0;
+  --yl-primary-dark: #C67A28;
+  --yl-primary-foreground: #FFFFFF;
+
+  --yl-background: #FAF8F5;
+  --yl-foreground: #2D2A26;
+  --yl-card: #FFFFFF;
+  --yl-card-foreground: #2D2A26;
+
+  --yl-popover: #FFFFFF;
+  --yl-popover-foreground: #2D2A26;
+
+  --yl-muted: #F0EDE8;
+  --yl-muted-foreground: #8A8580;
+
+  --yl-border: #E8E4DF;
+  --yl-input: #E8E4DF;
+  --yl-ring: #E8943A;
+
+  /* — State — */
+  --state-success: #34A853;
+  --state-warning: #F5A623;
+  --state-error: #EA4335;
+  --state-info: #4A90D9;
+
+  /* — Radius — */
+  --yl-radius-sm: 8px;
+  --yl-radius-md: 12px;
+  --yl-radius-lg: 16px;
+  --yl-radius-full: 9999px;
+
+  /* — Spacing — */
+  --yl-space-xs: 4px;
+  --yl-space-sm: 8px;
+  --yl-space-md: 16px;
+  --yl-space-lg: 24px;
+  --yl-space-xl: 32px;
+
+  /* — Font — */
+  --yl-font-sans: "Inter", "SF Pro Display", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --yl-font-title: "Inter", "SF Pro Display", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+
+  /* — Shadow — */
+  --yl-shadow-sm: 0 1px 3px rgba(45, 42, 38, 0.04);
+  --yl-shadow-md: 0 2px 8px rgba(45, 42, 38, 0.05);
+}
+
+.dark {
+  --yl-primary: #E8943A;
+  --yl-primary-hover: #F0A44E;
+  --yl-primary-light: #3A2A14;
+  --yl-primary-dark: #F0A44E;
+  --yl-primary-foreground: #FFFFFF;
+
+  --yl-background: #1A1816;
+  --yl-foreground: #E8E4DF;
+  --yl-card: #252220;
+  --yl-card-foreground: #E8E4DF;
+
+  --yl-popover: #252220;
+  --yl-popover-foreground: #E8E4DF;
+
+  --yl-muted: #302D2A;
+  --yl-muted-foreground: #9A9590;
+
+  --yl-border: #3A3632;
+  --yl-input: #3A3632;
+  --yl-ring: #E8943A;
+
+  --state-success: #4EC96D;
+  --state-warning: #F5B84E;
+  --state-error: #F06B5E;
+  --state-info: #5FA0E8;
+
+  --yl-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --yl-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--yl-background);
+    --color-foreground: var(--yl-foreground);
+    --color-card: var(--yl-card);
+    --color-card-foreground: var(--yl-card-foreground);
+    --color-popover: var(--yl-popover);
+    --color-popover-foreground: var(--yl-popover-foreground);
+    --color-primary: var(--yl-primary);
+    --color-primary-foreground: var(--yl-primary-foreground);
+    --color-muted: var(--yl-muted);
+    --color-muted-foreground: var(--yl-muted-foreground);
+    --color-border: var(--yl-border);
+    --color-input: var(--yl-input);
+    --color-ring: var(--yl-ring);
+    --radius-sm: var(--yl-radius-sm);
+    --radius-md: var(--yl-radius-md);
+    --radius-lg: var(--yl-radius-lg);
+  }
+  @layer base {
+    body { background: var(--yl-background); color: var(--yl-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--yl-background); }
+      .text-background { color: var(--yl-background); }
+      .border-background { border-color: var(--yl-background); }
+      .ring-background { --tw-ring-color: var(--yl-background); }
+      .bg-foreground { background-color: var(--yl-foreground); }
+      .text-foreground { color: var(--yl-foreground); }
+      .border-foreground { border-color: var(--yl-foreground); }
+      .ring-foreground { --tw-ring-color: var(--yl-foreground); }
+      .bg-card { background-color: var(--yl-card); }
+      .text-card { color: var(--yl-card); }
+      .border-card { border-color: var(--yl-card); }
+      .ring-card { --tw-ring-color: var(--yl-card); }
+      .bg-card-foreground { background-color: var(--yl-card-foreground); }
+      .text-card-foreground { color: var(--yl-card-foreground); }
+      .border-card-foreground { border-color: var(--yl-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--yl-card-foreground); }
+      .bg-popover { background-color: var(--yl-popover); }
+      .text-popover { color: var(--yl-popover); }
+      .border-popover { border-color: var(--yl-popover); }
+      .ring-popover { --tw-ring-color: var(--yl-popover); }
+      .bg-popover-foreground { background-color: var(--yl-popover-foreground); }
+      .text-popover-foreground { color: var(--yl-popover-foreground); }
+      .border-popover-foreground { border-color: var(--yl-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--yl-popover-foreground); }
+      .bg-primary { background-color: var(--yl-primary); }
+      .text-primary { color: var(--yl-primary); }
+      .border-primary { border-color: var(--yl-primary); }
+      .ring-primary { --tw-ring-color: var(--yl-primary); }
+      .bg-primary-foreground { background-color: var(--yl-primary-foreground); }
+      .text-primary-foreground { color: var(--yl-primary-foreground); }
+      .border-primary-foreground { border-color: var(--yl-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--yl-primary-foreground); }
+      .bg-muted { background-color: var(--yl-muted); }
+      .text-muted { color: var(--yl-muted); }
+      .border-muted { border-color: var(--yl-muted); }
+      .ring-muted { --tw-ring-color: var(--yl-muted); }
+      .bg-muted-foreground { background-color: var(--yl-muted-foreground); }
+      .text-muted-foreground { color: var(--yl-muted-foreground); }
+      .border-muted-foreground { border-color: var(--yl-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--yl-muted-foreground); }
+      .bg-border { background-color: var(--yl-border); }
+      .text-border { color: var(--yl-border); }
+      .border-border { border-color: var(--yl-border); }
+      .ring-border { --tw-ring-color: var(--yl-border); }
+      .bg-input { background-color: var(--yl-input); }
+      .text-input { color: var(--yl-input); }
+      .border-input { border-color: var(--yl-input); }
+      .ring-input { --tw-ring-color: var(--yl-input); }
+      .bg-ring { background-color: var(--yl-ring); }
+      .text-ring { color: var(--yl-ring); }
+      .border-ring { border-color: var(--yl-ring); }
+      .ring-ring { --tw-ring-color: var(--yl-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased" style="background-color: var(--yl-background);">
+    <main class="max-w-lg mx-auto">
+
+      <!-- 1. Top Bar -->
+      <header class="sticky top-0 z-10 border-b border-[var(--yl-border)]" style="background-color: rgba(250,248,245,0.92); backdrop-filter: blur(8px);">
+        <div class="flex items-center gap-3 px-4 py-3">
+          <button data-dom-id="back-home" class="p-1.5 -ml-1.5 rounded-full hover:bg-[var(--yl-muted)] transition-colors" aria-label="返回">
+            <i data-lucide="arrow-left" class="w-5 h-5 text-[var(--yl-foreground)]"></i>
+          </button>
+          <h1 class="text-base font-semibold text-[var(--yl-foreground)]">健康报告</h1>
+        </div>
+      </header>
+
+      <div class="px-4 pt-5 pb-8 space-y-5">
+
+        <!-- 2. Report Header -->
+        <section class="text-center">
+          <h2 class="text-xl font-bold text-[var(--yl-foreground)]">本周健康报告</h2>
+          <p class="text-sm text-[var(--yl-muted-foreground)] mt-1.5">王秀兰 &middot; 7月15日 - 7月21日</p>
+          <div class="mt-5 flex items-center justify-center gap-3">
+            <span class="text-5xl font-extrabold text-[var(--yl-foreground)] leading-none" style="letter-spacing: -2px;">92</span>
+            <span class="text-lg font-medium text-[var(--yl-muted-foreground)]">分</span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background-color: var(--state-success);">
+            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+            健康良好
+          </span>
+        </section>
+
+        <!-- 3. Score Breakdown (2x2 Grid) -->
+        <section>
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Cardiovascular -->
+            <div class="rounded-lg border border-[var(--yl-border)] bg-[var(--yl-card)] p-4 flex items-center gap-3" style="box-shadow: var(--yl-shadow-sm);">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background-color: rgba(52,168,83,0.1);">
+                <i data-lucide="heart" class="w-5 h-5" style="color: var(--state-success);"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs text-[var(--yl-muted-foreground)]">心血管</p>
+                <p class="text-lg font-bold text-[var(--yl-foreground)] leading-tight mt-0.5">95<span class="text-xs font-normal text-[var(--yl-muted-foreground)] ml-0.5">分</span></p>
+              </div>
+            </div>
+            <!-- Activity -->
+            <div class="rounded-lg border border-[var(--yl-border)] bg-[var(--yl-card)] p-4 flex items-center gap-3" style="box-shadow: var(--yl-shadow-sm);">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background-color: rgba(52,168,83,0.1);">
+                <i data-lucide="footprints" class="w-5 h-5" style="color: var(--state-success);"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs text-[var(--yl-muted-foreground)]">运动量</p>
+                <p class="text-lg font-bold text-[var(--yl-foreground)] leading-tight mt-0.5">88<span class="text-xs font-normal text-[var(--yl-muted-foreground)] ml-0.5">分</span></p>
+              </div>
+            </div>
+            <!-- Sleep Quality -->
+            <div class="rounded-lg border border-[var(--yl-border)] bg-[var(--yl-card)] p-4 flex items-center gap-3" style="box-shadow: var(--yl-shadow-sm);">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background-color: rgba(52,168,83,0.1);">
+                <i data-lucide="moon" class="w-5 h-5" style="color: var(--state-success);"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs text-[var(--yl-muted-foreground)]">睡眠质量</p>
+                <p class="text-lg font-bold text-[var(--yl-foreground)] leading-tight mt-0.5">90<span class="text-xs font-normal text-[var(--yl-muted-foreground)] ml-0.5">分</span></p>
+              </div>
+            </div>
+            <!-- Routine -->
+            <div class="rounded-lg border border-[var(--yl-border)] bg-[var(--yl-card)] p-4 flex items-center gap-3" style="box-shadow: var(--yl-shadow-sm);">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background-color: rgba(52,168,83,0.1);">
+                <i data-lucide="clock" class="w-5 h-5" style="color: var(--state-success);"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs text-[var(--yl-muted-foreground)]">生活规律</p>
+                <p class="text-lg font-bold text-[var(--yl-foreground)] leading-tight mt-0.5">94<span class="text-xs font-normal text-[var(--yl-muted-foreground)] ml-0.5">分</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Weekly Trends — CSS Bar Charts -->
+        <section class="space-y-4">
+          <!-- Steps Chart -->
+          <div class="rounded-lg border border-[var(--yl-border)] bg-[var(--yl-card)] p-4" style="box-shadow: var(--yl-shadow-sm);">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-semibold text-[var(--yl-foreground)] flex items-center gap-2">
+                <i data-lucide="footprints" class="w-4 h-4" style="color: var(--yl-primary);"></i>
+                每日步数
+              </h3>
+              <span class="text-xs text-[var(--yl-muted-foreground)]">单位：步</span>
+            </div>
+            <div class="flex items-end justify-between gap-2" style="height: 100px;">
+              <!-- Mon 5200 — 64% of 8100 -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">5,200</span>
+                <div class="w-full rounded-t-md" style="height: 64%; background-color: var(--yl-primary); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周一</span>
+              </div>
+              <!-- Tue 6100 — 75% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">6,100</span>
+                <div class="w-full rounded-t-md" style="height: 75%; background-color: var(--yl-primary); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周二</span>
+              </div>
+              <!-- Wed 7800 — 96% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">7,800</span>
+                <div class="w-full rounded-t-md" style="height: 96%; background-color: var(--yl-primary); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周三</span>
+              </div>
+              <!-- Thu 6500 — 80% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">6,500</span>
+                <div class="w-full rounded-t-md" style="height: 80%; background-color: var(--yl-primary); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周四</span>
+              </div>
+              <!-- Fri 7200 — 89% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">7,200</span>
+                <div class="w-full rounded-t-md" style="height: 89%; background-color: var(--yl-primary); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周五</span>
+              </div>
+              <!-- Sat 8100 — 100% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-foreground)]">8,100</span>
+                <div class="w-full rounded-t-md" style="height: 100%; background-color: var(--yl-primary-dark); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周六</span>
+              </div>
+              <!-- Sun 6832 — 84% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">6,832</span>
+                <div class="w-full rounded-t-md" style="height: 84%; background-color: var(--yl-primary); opacity: 0.5; min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周日</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sleep Chart -->
+          <div class="rounded-lg border border-[var(--yl-border)] bg-[var(--yl-card)] p-4" style="box-shadow: var(--yl-shadow-sm);">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-semibold text-[var(--yl-foreground)] flex items-center gap-2">
+                <i data-lucide="moon" class="w-4 h-4" style="color: var(--yl-primary);"></i>
+                每日睡眠
+              </h3>
+              <span class="text-xs text-[var(--yl-muted-foreground)]">单位：小时</span>
+            </div>
+            <div class="flex items-end justify-between gap-2" style="height: 100px;">
+              <!-- Mon 6.5h — 81% of 8.0 -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">6.5</span>
+                <div class="w-full rounded-t-md" style="height: 81%; background-color: var(--state-info); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周一</span>
+              </div>
+              <!-- Tue 7.0h — 88% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">7.0</span>
+                <div class="w-full rounded-t-md" style="height: 88%; background-color: var(--state-info); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周二</span>
+              </div>
+              <!-- Wed 7.5h — 94% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">7.5</span>
+                <div class="w-full rounded-t-md" style="height: 94%; background-color: var(--state-info); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周三</span>
+              </div>
+              <!-- Thu 6.8h — 85% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">6.8</span>
+                <div class="w-full rounded-t-md" style="height: 85%; background-color: var(--state-info); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周四</span>
+              </div>
+              <!-- Fri 7.2h — 90% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">7.2</span>
+                <div class="w-full rounded-t-md" style="height: 90%; background-color: var(--state-info); min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周五</span>
+              </div>
+              <!-- Sat 8.0h — 100% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-foreground)]">8.0</span>
+                <div class="w-full rounded-t-md" style="height: 100%; background-color: #3B7BBE; min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周六</span>
+              </div>
+              <!-- Sun 7.5h — 94% -->
+              <div class="flex flex-col items-center gap-1.5 flex-1">
+                <span class="text-[10px] font-medium text-[var(--yl-muted-foreground)]">7.5</span>
+                <div class="w-full rounded-t-md" style="height: 94%; background-color: var(--state-info); opacity: 0.5; min-height: 8px;"></div>
+                <span class="text-[10px] text-[var(--yl-muted-foreground)]">周日</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Key Findings -->
+        <section>
+          <div class="rounded-lg border border-[var(--yl-border)] bg-[var(--yl-card)] p-4" style="box-shadow: var(--yl-shadow-sm);">
+            <h3 class="text-sm font-semibold text-[var(--yl-foreground)] mb-3 flex items-center gap-2">
+              <i data-lucide="clipboard-list" class="w-4 h-4" style="color: var(--yl-primary);"></i>
+              本周发现
+            </h3>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--state-success);"></i>
+                <span class="text-sm text-[var(--yl-foreground)] leading-relaxed">本周步数达标5天，较上周提升12%</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="alert-triangle" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--state-warning);"></i>
+                <span class="text-sm leading-relaxed" style="color: var(--state-warning);">周三心率出现短暂偏高(98bpm)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="minus-circle" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--yl-muted-foreground);"></i>
+                <span class="text-sm text-[var(--yl-muted-foreground)] leading-relaxed">睡眠质量整体稳定</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 6. Actions -->
+        <section class="flex gap-3">
+          <button class="flex-1 flex items-center justify-center gap-2 rounded-lg border-2 py-3 text-sm font-semibold transition-colors hover:bg-[var(--yl-muted)]" style="border-color: var(--yl-primary); color: var(--yl-primary);">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            分享给家人
+          </button>
+          <button class="flex-1 flex items-center justify-center gap-2 rounded-lg py-3 text-sm font-semibold text-white transition-colors hover:opacity-90" style="background-color: var(--yl-primary);">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            下载PDF
+          </button>
+        </section>
+
+      </div>
+
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

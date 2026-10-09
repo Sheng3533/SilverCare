@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银龄伴侣 - 消息中心</title>
+    <style id="theme-vars">
+/* 银龄伴侣 — 智能硬件伴侣 */
+/* Tone: warm/human — 柔暖关怀, 亲近可信赖 */
+
+:root {
+  /* — Palette — */
+  --yl-primary: #E8943A;
+  --yl-primary-hover: #D5832F;
+  --yl-primary-light: #FFF3E0;
+  --yl-primary-dark: #C67A28;
+  --yl-primary-foreground: #FFFFFF;
+
+  --yl-background: #FAF8F5;
+  --yl-foreground: #2D2A26;
+  --yl-card: #FFFFFF;
+  --yl-card-foreground: #2D2A26;
+
+  --yl-popover: #FFFFFF;
+  --yl-popover-foreground: #2D2A26;
+
+  --yl-muted: #F0EDE8;
+  --yl-muted-foreground: #8A8580;
+
+  --yl-border: #E8E4DF;
+  --yl-input: #E8E4DF;
+  --yl-ring: #E8943A;
+
+  /* — State — */
+  --state-success: #34A853;
+  --state-warning: #F5A623;
+  --state-error: #EA4335;
+  --state-info: #4A90D9;
+
+  /* — Radius — */
+  --yl-radius-sm: 8px;
+  --yl-radius-md: 14px;
+  --yl-radius-lg: 20px;
+  --yl-radius-xl: 28px;
+  --yl-radius-full: 9999px;
+
+  /* — Spacing — */
+  --yl-space-xs: 4px;
+  --yl-space-sm: 8px;
+  --yl-space-md: 16px;
+  --yl-space-lg: 24px;
+  --yl-space-xl: 32px;
+  --yl-space-2xl: 48px;
+
+  /* — Font — */
+  --yl-font-sans: "Inter", "SF Pro Display", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --yl-font-title: "Inter", "SF Pro Display", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+
+  /* — Shadow (very subtle) — */
+  --yl-shadow-sm: 0 1px 3px rgba(45, 42, 38, 0.04);
+  --yl-shadow-md: 0 2px 8px rgba(45, 42, 38, 0.06);
+  --yl-shadow-lg: 0 8px 24px rgba(45, 42, 38, 0.08);
+}
+
+.dark {
+  --yl-primary: #E8943A;
+  --yl-primary-hover: #F0A44E;
+  --yl-primary-light: #3A2A14;
+  --yl-primary-dark: #F0A44E;
+  --yl-primary-foreground: #FFFFFF;
+
+  --yl-background: #1A1816;
+  --yl-foreground: #E8E4DF;
+  --yl-card: #252220;
+  --yl-card-foreground: #E8E4DF;
+
+  --yl-popover: #252220;
+  --yl-popover-foreground: #E8E4DF;
+
+  --yl-muted: #302D2A;
+  --yl-muted-foreground: #9A9590;
+
+  --yl-border: #3A3632;
+  --yl-input: #3A3632;
+  --yl-ring: #E8943A;
+
+  --state-success: #4EC96D;
+  --state-warning: #F5B84E;
+  --state-error: #F06B5E;
+  --state-info: #5FA0E8;
+
+  --yl-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --yl-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --yl-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--yl-background);
+    --color-foreground: var(--yl-foreground);
+    --color-card: var(--yl-card);
+    --color-card-foreground: var(--yl-card-foreground);
+    --color-popover: var(--yl-popover);
+    --color-popover-foreground: var(--yl-popover-foreground);
+    --color-primary: var(--yl-primary);
+    --color-primary-foreground: var(--yl-primary-foreground);
+    --color-muted: var(--yl-muted);
+    --color-muted-foreground: var(--yl-muted-foreground);
+    --color-border: var(--yl-border);
+    --color-input: var(--yl-input);
+    --color-ring: var(--yl-ring);
+    --radius-sm: var(--yl-radius-sm);
+    --radius-md: var(--yl-radius-md);
+    --radius-lg: var(--yl-radius-lg);
+    --radius-xl: var(--yl-radius-xl);
+  }
+  @layer base {
+    body { background: var(--yl-background); color: var(--yl-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--yl-background); }
+      .text-background { color: var(--yl-background); }
+      .border-background { border-color: var(--yl-background); }
+      .ring-background { --tw-ring-color: var(--yl-background); }
+      .bg-foreground { background-color: var(--yl-foreground); }
+      .text-foreground { color: var(--yl-foreground); }
+      .border-foreground { border-color: var(--yl-foreground); }
+      .ring-foreground { --tw-ring-color: var(--yl-foreground); }
+      .bg-card { background-color: var(--yl-card); }
+      .text-card { color: var(--yl-card); }
+      .border-card { border-color: var(--yl-card); }
+      .ring-card { --tw-ring-color: var(--yl-card); }
+      .bg-card-foreground { background-color: var(--yl-card-foreground); }
+      .text-card-foreground { color: var(--yl-card-foreground); }
+      .border-card-foreground { border-color: var(--yl-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--yl-card-foreground); }
+      .bg-popover { background-color: var(--yl-popover); }
+      .text-popover { color: var(--yl-popover); }
+      .border-popover { border-color: var(--yl-popover); }
+      .ring-popover { --tw-ring-color: var(--yl-popover); }
+      .bg-popover-foreground { background-color: var(--yl-popover-foreground); }
+      .text-popover-foreground { color: var(--yl-popover-foreground); }
+      .border-popover-foreground { border-color: var(--yl-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--yl-popover-foreground); }
+      .bg-primary { background-color: var(--yl-primary); }
+      .text-primary { color: var(--yl-primary); }
+      .border-primary { border-color: var(--yl-primary); }
+      .ring-primary { --tw-ring-color: var(--yl-primary); }
+      .bg-primary-foreground { background-color: var(--yl-primary-foreground); }
+      .text-primary-foreground { color: var(--yl-primary-foreground); }
+      .border-primary-foreground { border-color: var(--yl-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--yl-primary-foreground); }
+      .bg-muted { background-color: var(--yl-muted); }
+      .text-muted { color: var(--yl-muted); }
+      .border-muted { border-color: var(--yl-muted); }
+      .ring-muted { --tw-ring-color: var(--yl-muted); }
+      .bg-muted-foreground { background-color: var(--yl-muted-foreground); }
+      .text-muted-foreground { color: var(--yl-muted-foreground); }
+      .border-muted-foreground { border-color: var(--yl-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--yl-muted-foreground); }
+      .bg-border { background-color: var(--yl-border); }
+      .text-border { color: var(--yl-border); }
+      .border-border { border-color: var(--yl-border); }
+      .ring-border { --tw-ring-color: var(--yl-border); }
+      .bg-input { background-color: var(--yl-input); }
+      .text-input { color: var(--yl-input); }
+      .border-input { border-color: var(--yl-input); }
+      .ring-input { --tw-ring-color: var(--yl-input); }
+      .bg-ring { background-color: var(--yl-ring); }
+      .text-ring { color: var(--yl-ring); }
+      .border-ring { border-color: var(--yl-ring); }
+      .ring-ring { --tw-ring-color: var(--yl-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main class="min-h-screen pb-20">
+        <!-- Page Header -->
+        <header class="sticky top-0 z-10 bg-[var(--yl-background)] border-b border-[var(--yl-border)]">
+            <div class="flex items-center justify-between px-5 py-4">
+                <div class="w-16"></div>
+                <h1 class="text-lg font-bold text-[var(--yl-foreground)]">消息中心</h1>
+                <button class="w-16 text-right text-sm text-[var(--yl-muted-foreground)]">全部已读</button>
+            </div>
+        </header>
+
+        <!-- Notification Tabs -->
+        <div class="px-5 pt-4 pb-2">
+            <div class="flex gap-2">
+                <button class="px-5 py-2 rounded-full text-sm font-medium text-[var(--yl-primary-foreground)] bg-[var(--yl-primary)]">全部</button>
+                <button class="px-5 py-2 rounded-full text-sm font-medium text-[var(--yl-muted-foreground)] bg-[var(--yl-card)] border border-[var(--yl-border)] relative">
+                    未读
+                    <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[var(--yl-primary)] text-[var(--yl-primary-foreground)] text-[11px] font-bold flex items-center justify-center">3</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Notification List -->
+        <div class="px-5 pt-2 space-y-3">
+
+            <!-- Unread: Heart rate alert -->
+            <div class="bg-[var(--yl-card)] rounded-xl border border-[var(--yl-border)] border-l-[3px] border-l-[var(--yl-primary)] p-4 flex items-start gap-3" data-dom-id="link-message-detail">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:rgba(234,67,53,0.1)">
+                    <i data-lucide="heart" class="w-5 h-5 text-[var(--state-error)]"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-[var(--yl-foreground)]">心率异常提醒</p>
+                    <p class="text-xs text-[var(--yl-muted-foreground)] mt-0.5 truncate">检测到心率偏高(98bpm)，请注意休息</p>
+                </div>
+                <span class="text-[11px] text-[var(--yl-muted-foreground)] shrink-0 mt-0.5">10分钟前</span>
+            </div>
+
+            <!-- Unread: Health weekly report -->
+            <div class="bg-[var(--yl-card)] rounded-xl border border-[var(--yl-border)] border-l-[3px] border-l-[var(--yl-primary)] p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:rgba(74,144,217,0.1)">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-[var(--state-info)]"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-[var(--yl-foreground)]">健康周报已生成</p>
+                    <p class="text-xs text-[var(--yl-muted-foreground)] mt-0.5 truncate">本周健康报告已生成，点击查看详情</p>
+                </div>
+                <span class="text-[11px] text-[var(--yl-muted-foreground)] shrink-0 mt-0.5">1小时前</span>
+            </div>
+
+            <!-- Unread: Low battery -->
+            <div class="bg-[var(--yl-card)] rounded-xl border border-[var(--yl-border)] border-l-[3px] border-l-[var(--yl-primary)] p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:rgba(245,166,35,0.1)">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-[var(--state-warning)]"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-[var(--yl-foreground)]">设备电量低</p>
+                    <p class="text-xs text-[var(--yl-muted-foreground)] mt-0.5 truncate">银龄手环 S1 电量低于20%，请及时充电</p>
+                </div>
+                <span class="text-[11px] text-[var(--yl-muted-foreground)] shrink-0 mt-0.5">2小时前</span>
+            </div>
+
+            <!-- Read: Medication reminder -->
+            <div class="bg-[var(--yl-card)] rounded-xl border border-[var(--yl-border)] p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:rgba(232,148,58,0.1)">
+                    <i data-lucide="clock" class="w-5 h-5 text-[var(--yl-primary)]"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-[var(--yl-foreground)]">用药提醒</p>
+                    <p class="text-xs text-[var(--yl-muted-foreground)] mt-0.5 truncate">下午3点：降压药 1片</p>
+                </div>
+                <span class="text-[11px] text-[var(--yl-muted-foreground)] shrink-0 mt-0.5">今天 14:30</span>
+            </div>
+
+            <!-- Read: System update -->
+            <div class="bg-[var(--yl-card)] rounded-xl border border-[var(--yl-border)] p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:rgba(52,168,83,0.1)">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-[var(--state-success)]"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-[var(--yl-foreground)]">系统更新完成</p>
+                    <p class="text-xs text-[var(--yl-muted-foreground)] mt-0.5 truncate">手环固件已更新至v2.3.1</p>
+                </div>
+                <span class="text-[11px] text-[var(--yl-muted-foreground)] shrink-0 mt-0.5">昨天 20:00</span>
+            </div>
+
+            <!-- Read: Family care -->
+            <div class="bg-[var(--yl-card)] rounded-xl border border-[var(--yl-border)] p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:rgba(52,168,83,0.1)">
+                    <i data-lucide="users" class="w-5 h-5 text-[var(--state-success)]"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-[var(--yl-foreground)]">家人关怀</p>
+                    <p class="text-xs text-[var(--yl-muted-foreground)] mt-0.5 truncate">女儿向您发送了一条问候消息</p>
+                </div>
+                <span class="text-[11px] text-[var(--yl-muted-foreground)] shrink-0 mt-0.5">昨天 18:30</span>
+            </div>
+
+            <!-- Read: Exercise goal -->
+            <div class="bg-[var(--yl-card)] rounded-xl border border-[var(--yl-border)] p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:rgba(232,148,58,0.1)">
+                    <i data-lucide="activity" class="w-5 h-5 text-[var(--yl-primary)]"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-[var(--yl-foreground)]">运动达标</p>
+                    <p class="text-xs text-[var(--yl-muted-foreground)] mt-0.5 truncate">恭喜！今日步数目标已完成</p>
+                </div>
+                <span class="text-[11px] text-[var(--yl-muted-foreground)] shrink-0 mt-0.5">昨天 16:00</span>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav data-mobile-nav="global" class="border-t border-[var(--yl-border)] bg-[var(--yl-card)] h-16"><div class="w-full max-w-md mx-auto grid grid-cols-4 h-full"><a data-dom-id="nav-home" data-nav-key="home" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--yl-muted-foreground)]" href="#"><i data-lucide="home" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">首页</span></a><a data-dom-id="nav-devices" data-nav-key="devices" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--yl-muted-foreground)]" href="#"><i data-lucide="watch" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">设备</span></a><a data-nav-key="messages" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--yl-primary)] font-semibold" href="#"><i data-lucide="bell" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">消息</span></a><a data-dom-id="nav-profile" data-nav-key="profile" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--yl-muted-foreground)]" href="#"><i data-lucide="user" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">我的</span></a></div></nav>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

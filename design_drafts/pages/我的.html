@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银龄伴侣 - 我的</title>
+    <style id="theme-vars">
+/* 银龄伴侣 — 子女端 */
+/* Tone: warm/human — 柔暖关怀, 科技可靠 */
+
+:root {
+  /* — Palette — */
+  --yl-primary: #E8943A;
+  --yl-primary-hover: #D5832F;
+  --yl-primary-light: #FFF3E0;
+  --yl-primary-dark: #C67A28;
+  --yl-primary-foreground: #FFFFFF;
+
+  --yl-background: #FAF8F5;
+  --yl-foreground: #2D2A26;
+  --yl-card: #FFFFFF;
+  --yl-card-foreground: #2D2A26;
+
+  --yl-popover: #FFFFFF;
+  --yl-popover-foreground: #2D2A26;
+
+  --yl-muted: #F0EDE8;
+  --yl-muted-foreground: #8A8580;
+
+  --yl-border: #E8E4DF;
+  --yl-input: #E8E4DF;
+  --yl-ring: #E8943A;
+
+  /* — State — */
+  --state-success: #34A853;
+  --state-warning: #F5A623;
+  --state-error: #EA4335;
+  --state-info: #4A90D9;
+
+  /* — Radius — */
+  --yl-radius-sm: 8px;
+  --yl-radius-md: 12px;
+  --yl-radius-lg: 16px;
+  --yl-radius-full: 9999px;
+
+  /* — Spacing — */
+  --yl-space-xs: 4px;
+  --yl-space-sm: 8px;
+  --yl-space-md: 16px;
+  --yl-space-lg: 24px;
+  --yl-space-xl: 32px;
+
+  /* — Font — */
+  --yl-font-sans: "Inter", "SF Pro Display", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --yl-font-title: "Inter", "SF Pro Display", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+
+  /* — Shadow — */
+  --yl-shadow-sm: 0 1px 3px rgba(45, 42, 38, 0.04);
+  --yl-shadow-md: 0 2px 8px rgba(45, 42, 38, 0.05);
+}
+
+.dark {
+  --yl-primary: #E8943A;
+  --yl-primary-hover: #F0A44E;
+  --yl-primary-light: #3A2A14;
+  --yl-primary-dark: #F0A44E;
+  --yl-primary-foreground: #FFFFFF;
+
+  --yl-background: #1A1816;
+  --yl-foreground: #E8E4DF;
+  --yl-card: #252220;
+  --yl-card-foreground: #E8E4DF;
+
+  --yl-popover: #252220;
+  --yl-popover-foreground: #E8E4DF;
+
+  --yl-muted: #302D2A;
+  --yl-muted-foreground: #9A9590;
+
+  --yl-border: #3A3632;
+  --yl-input: #3A3632;
+  --yl-ring: #E8943A;
+
+  --state-success: #4EC96D;
+  --state-warning: #F5B84E;
+  --state-error: #F06B5E;
+  --state-info: #5FA0E8;
+
+  --yl-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --yl-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--yl-background);
+    --color-foreground: var(--yl-foreground);
+    --color-card: var(--yl-card);
+    --color-card-foreground: var(--yl-card-foreground);
+    --color-popover: var(--yl-popover);
+    --color-popover-foreground: var(--yl-popover-foreground);
+    --color-primary: var(--yl-primary);
+    --color-primary-foreground: var(--yl-primary-foreground);
+    --color-muted: var(--yl-muted);
+    --color-muted-foreground: var(--yl-muted-foreground);
+    --color-border: var(--yl-border);
+    --color-input: var(--yl-input);
+    --color-ring: var(--yl-ring);
+    --radius-sm: var(--yl-radius-sm);
+    --radius-md: var(--yl-radius-md);
+    --radius-lg: var(--yl-radius-lg);
+  }
+  @layer base {
+    body { background: var(--yl-background); color: var(--yl-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--yl-background); }
+      .text-background { color: var(--yl-background); }
+      .border-background { border-color: var(--yl-background); }
+      .ring-background { --tw-ring-color: var(--yl-background); }
+      .bg-foreground { background-color: var(--yl-foreground); }
+      .text-foreground { color: var(--yl-foreground); }
+      .border-foreground { border-color: var(--yl-foreground); }
+      .ring-foreground { --tw-ring-color: var(--yl-foreground); }
+      .bg-card { background-color: var(--yl-card); }
+      .text-card { color: var(--yl-card); }
+      .border-card { border-color: var(--yl-card); }
+      .ring-card { --tw-ring-color: var(--yl-card); }
+      .bg-card-foreground { background-color: var(--yl-card-foreground); }
+      .text-card-foreground { color: var(--yl-card-foreground); }
+      .border-card-foreground { border-color: var(--yl-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--yl-card-foreground); }
+      .bg-popover { background-color: var(--yl-popover); }
+      .text-popover { color: var(--yl-popover); }
+      .border-popover { border-color: var(--yl-popover); }
+      .ring-popover { --tw-ring-color: var(--yl-popover); }
+      .bg-popover-foreground { background-color: var(--yl-popover-foreground); }
+      .text-popover-foreground { color: var(--yl-popover-foreground); }
+      .border-popover-foreground { border-color: var(--yl-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--yl-popover-foreground); }
+      .bg-primary { background-color: var(--yl-primary); }
+      .text-primary { color: var(--yl-primary); }
+      .border-primary { border-color: var(--yl-primary); }
+      .ring-primary { --tw-ring-color: var(--yl-primary); }
+      .bg-primary-foreground { background-color: var(--yl-primary-foreground); }
+      .text-primary-foreground { color: var(--yl-primary-foreground); }
+      .border-primary-foreground { border-color: var(--yl-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--yl-primary-foreground); }
+      .bg-muted { background-color: var(--yl-muted); }
+      .text-muted { color: var(--yl-muted); }
+      .border-muted { border-color: var(--yl-muted); }
+      .ring-muted { --tw-ring-color: var(--yl-muted); }
+      .bg-muted-foreground { background-color: var(--yl-muted-foreground); }
+      .text-muted-foreground { color: var(--yl-muted-foreground); }
+      .border-muted-foreground { border-color: var(--yl-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--yl-muted-foreground); }
+      .bg-border { background-color: var(--yl-border); }
+      .text-border { color: var(--yl-border); }
+      .border-border { border-color: var(--yl-border); }
+      .ring-border { --tw-ring-color: var(--yl-border); }
+      .bg-input { background-color: var(--yl-input); }
+      .text-input { color: var(--yl-input); }
+      .border-input { border-color: var(--yl-input); }
+      .ring-input { --tw-ring-color: var(--yl-input); }
+      .bg-ring { background-color: var(--yl-ring); }
+      .text-ring { color: var(--yl-ring); }
+      .border-ring { border-color: var(--yl-ring); }
+      .ring-ring { --tw-ring-color: var(--yl-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main class="min-h-screen bg-[var(--yl-background)] pb-20">
+      <!-- User Profile Card -->
+      <section class="bg-[var(--yl-card)] border-b border-[var(--yl-border)] px-[var(--yl-space-md)] py-[var(--yl-space-lg)]">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-[var(--yl-primary-light)] flex items-center justify-center text-[var(--yl-primary)] text-xl font-semibold shrink-0">我</div>
+          <div class="flex-1 min-w-0">
+            <h1 class="text-lg font-semibold text-[var(--yl-foreground)] leading-tight">张明</h1>
+            <p class="text-sm text-[var(--yl-muted-foreground)] mt-0.5">账号 138****1234</p>
+          </div>
+          <button class="border border-[var(--yl-primary)] text-[var(--yl-primary)] rounded-lg px-3 py-1.5 text-sm font-medium shrink-0 hover:bg-[var(--yl-primary-light)] transition-colors">编辑资料</button>
+        </div>
+      </section>
+
+      <!-- Caring Stats -->
+      <section class="px-[var(--yl-space-md)] mt-4">
+        <div class="bg-[var(--yl-primary-light)] rounded-lg p-4 grid grid-cols-3 gap-3">
+          <div class="flex flex-col items-center gap-1.5">
+            <div class="w-8 h-8 rounded-full bg-white/60 flex items-center justify-center">
+              <i data-lucide="users" class="w-4 h-4 text-[var(--yl-primary)]"></i>
+            </div>
+            <span class="text-xs text-[var(--yl-muted-foreground)]">守护家人</span>
+            <span class="text-base font-semibold text-[var(--yl-foreground)]">2位</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5">
+            <div class="w-8 h-8 rounded-full bg-white/60 flex items-center justify-center">
+              <i data-lucide="calendar" class="w-4 h-4 text-[var(--yl-primary)]"></i>
+            </div>
+            <span class="text-xs text-[var(--yl-muted-foreground)]">累计守护</span>
+            <span class="text-base font-semibold text-[var(--yl-foreground)]">128天</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5">
+            <div class="w-8 h-8 rounded-full bg-white/60 flex items-center justify-center">
+              <i data-lucide="bell" class="w-4 h-4 text-[var(--yl-primary)]"></i>
+            </div>
+            <span class="text-xs text-[var(--yl-muted-foreground)]">收到告警</span>
+            <span class="text-base font-semibold text-[var(--yl-foreground)]">12次</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Menu -->
+      <section class="px-[var(--yl-space-md)] mt-4 space-y-4">
+        <!-- Group: 家人管理 -->
+        <div class="bg-[var(--yl-card)] rounded-lg border border-[var(--yl-border)] overflow-hidden">
+          <a data-dom-id="link-emergency-contacts" href="emergency-contacts" class="flex items-center gap-3 px-4 py-3.5 hover:bg-[var(--yl-muted)] transition-colors">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: rgba(52,168,83,0.12);">
+              <i data-lucide="phone" class="w-4 h-4" style="color: var(--state-success);"></i>
+            </div>
+            <span class="flex-1 text-sm text-[var(--yl-foreground)]">紧急联系人管理</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--yl-muted-foreground)] shrink-0"></i>
+          </a>
+          <div class="border-t border-[var(--yl-border)] mx-4"></div>
+          <a href="#" class="flex items-center gap-3 px-4 py-3.5 hover:bg-[var(--yl-muted)] transition-colors">
+            <div class="w-8 h-8 rounded-full bg-[var(--yl-muted)] flex items-center justify-center shrink-0">
+              <i data-lucide="shield" class="w-4 h-4 text-[var(--yl-muted-foreground)]"></i>
+            </div>
+            <span class="flex-1 text-sm text-[var(--yl-foreground)]">家人权限设置</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--yl-muted-foreground)] shrink-0"></i>
+          </a>
+        </div>
+
+        <!-- Group: 设备管理 -->
+        <div class="bg-[var(--yl-card)] rounded-lg border border-[var(--yl-border)] overflow-hidden">
+          <a href="#" class="flex items-center gap-3 px-4 py-3.5 hover:bg-[var(--yl-muted)] transition-colors">
+            <div class="w-8 h-8 rounded-full bg-[var(--yl-muted)] flex items-center justify-center shrink-0">
+              <i data-lucide="watch" class="w-4 h-4 text-[var(--yl-muted-foreground)]"></i>
+            </div>
+            <span class="flex-1 text-sm text-[var(--yl-foreground)]">设备列表</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--yl-muted-foreground)] shrink-0"></i>
+          </a>
+          <div class="border-t border-[var(--yl-border)] mx-4"></div>
+          <a href="#" class="flex items-center gap-3 px-4 py-3.5 hover:bg-[var(--yl-muted)] transition-colors">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: rgba(74,144,217,0.12);">
+              <i data-lucide="download" class="w-4 h-4" style="color: var(--state-info);"></i>
+            </div>
+            <span class="flex-1 text-sm text-[var(--yl-foreground)]">固件更新</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--yl-muted-foreground)] shrink-0"></i>
+          </a>
+        </div>
+
+        <!-- Group: 通知与隐私 -->
+        <div class="bg-[var(--yl-card)] rounded-lg border border-[var(--yl-border)] overflow-hidden">
+          <a data-dom-id="link-notification-settings" href="notification-settings" class="flex items-center gap-3 px-4 py-3.5 hover:bg-[var(--yl-muted)] transition-colors">
+            <div class="w-8 h-8 rounded-full bg-[var(--yl-muted)] flex items-center justify-center shrink-0">
+              <i data-lucide="bell" class="w-4 h-4 text-[var(--yl-muted-foreground)]"></i>
+            </div>
+            <span class="flex-1 text-sm text-[var(--yl-foreground)]">通知设置</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--yl-muted-foreground)] shrink-0"></i>
+          </a>
+          <div class="border-t border-[var(--yl-border)] mx-4"></div>
+          <a data-dom-id="link-privacy-settings" href="privacy-settings" class="flex items-center gap-3 px-4 py-3.5 hover:bg-[var(--yl-muted)] transition-colors">
+            <div class="w-8 h-8 rounded-full bg-[var(--yl-muted)] flex items-center justify-center shrink-0">
+              <i data-lucide="lock" class="w-4 h-4 text-[var(--yl-muted-foreground)]"></i>
+            </div>
+            <span class="flex-1 text-sm text-[var(--yl-foreground)]">隐私安全</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--yl-muted-foreground)] shrink-0"></i>
+          </a>
+        </div>
+
+        <!-- Group: 其他 -->
+        <div class="bg-[var(--yl-card)] rounded-lg border border-[var(--yl-border)] overflow-hidden">
+          <a data-dom-id="link-help-feedback" href="help-feedback" class="flex items-center gap-3 px-4 py-3.5 hover:bg-[var(--yl-muted)] transition-colors">
+            <div class="w-8 h-8 rounded-full bg-[var(--yl-muted)] flex items-center justify-center shrink-0">
+              <i data-lucide="help-circle" class="w-4 h-4 text-[var(--yl-muted-foreground)]"></i>
+            </div>
+            <span class="flex-1 text-sm text-[var(--yl-foreground)]">帮助与反馈</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--yl-muted-foreground)] shrink-0"></i>
+          </a>
+          <div class="border-t border-[var(--yl-border)] mx-4"></div>
+          <a data-dom-id="link-about" href="about" class="flex items-center gap-3 px-4 py-3.5 hover:bg-[var(--yl-muted)] transition-colors">
+            <div class="w-8 h-8 rounded-full bg-[var(--yl-muted)] flex items-center justify-center shrink-0">
+              <i data-lucide="info-circle" class="w-4 h-4 text-[var(--yl-muted-foreground)]"></i>
+            </div>
+            <span class="flex-1 text-sm text-[var(--yl-foreground)]">关于银龄</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--yl-muted-foreground)] shrink-0"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- Bottom Navigation -->
+      <nav data-mobile-nav="global" class="border-t border-[var(--yl-border)] bg-[var(--yl-card)] h-16"><div class="w-full max-w-md mx-auto grid grid-cols-4 h-full"><a data-dom-id="nav-home" data-nav-key="home" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--yl-muted-foreground)]" href="#"><i data-lucide="home" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">首页</span></a><a data-dom-id="nav-family" data-nav-key="family" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--yl-muted-foreground)]" href="#"><i data-lucide="users" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">家人</span></a><a data-dom-id="nav-alerts" data-nav-key="alerts" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--yl-muted-foreground)]" href="#"><i data-lucide="bell" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">告警</span></a><a data-nav-key="profile" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--yl-primary)] font-semibold" href="#"><i data-lucide="user" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">我的</span></a></div></nav>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
